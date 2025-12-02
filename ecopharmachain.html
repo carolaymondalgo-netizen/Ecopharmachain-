@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>EcoPharmaChain — Piloto Completo</title>
+<style>
+  :root{
+    --green:#2f8a3a;
+    --muted:#f3f6f3;
+    --card:#ffffff;
+    --ink:#23402b;
+  }
+  *{box-sizing:border-box}
+  
+body{
+  font-family:Inter, "Segoe UI", Arial, sans-serif;
+  margin:0;
+
+  background-image: url('fondo.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+
+  color:var(--ink);
+}
+
+  
+  color:var(--ink);
+}
+;color:var(--ink)}
+  header{background:var(--card);padding:18px 20px;display:flex;align-items:center;gap:18px;border-bottom:1px solid #e9efe8}
+  header, header * {
+  color: white !important;
+}
+
+nav a {
+  color: white !important;
+}
+
+  .logo{display:flex;align-items:center;gap:14px}
+  .logo img{height:68px;width:auto;border-radius:8px;box-shadow:0 6px 18px rgba(15,20,14,0.06)}
+  .brand{font-weight:800;color:var(--green);font-size:22px}
+  nav{margin-left:auto}
+  nav a{color:var(--green);text-decoration:none;margin-left:14px;font-weight:600}
+  main{max-width:1100px;margin:26px auto;padding:18px}
+  .grid-2{display:grid;grid-template-columns:1fr 360px;gap:20px}
+  .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 28px rgba(12,16,12,0.05)}
+  h1{margin:0 0 6px;font-size:26px;color:var(--green)}
+  h2{margin:6px 0 12px;color:var(--green)}
+  p.lead{color:#405045;margin:0 0 10px}
+  .team-list{line-height:1.8;font-weight:700}
+  .roles{font-weight:600;color:#425242;margin-top:8px}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .pack{background:#fbfdfb;border-radius:10px;padding:10px; text-align:center; cursor:pointer; border:1px solid #e6eee6}
+  .pack img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+  .pack p{margin:8px 0 0;font-weight:700;color:#2f6f3a}
+  .selected-detail{padding:10px;border-radius:8px;background:#f7fff7;border:1px solid #e6efe6}
+  .socials{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}
+  .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;text-decoration:none;background:white;border:1px solid #e8efe8;color:var(--ink)}
+  .qr{display:inline-block;padding:8px;border-radius:8px;background:white;border:1px dashed #cfe9c8}
+  footer{margin-top:22px;text-align:center;color:#596b57;padding:14px}
+  ul{margin-left:16px}
+  @media(max-width:900px){.grid-2{grid-template-columns:1fr};.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="LOGO.png" alt="EcoPharmaChain logo">
+    <div>
+      <div class="brand">EcoPharmaChain</div>
+      <div style="font-size:13px;color:#445b49">Empaques compostables — Piloto</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#quienes">Nosotros</a>
+    <a href="#empaques">Empaques</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <div class="grid-2">
+    <div class="card">
+      <h1>EcoPharmaChain — Empaques Compostables</h1>
+      <p class="lead">Proyecto piloto de empaques compostables pensados para la cadena farmacéutica. Combina seguridad, trazabilidad y respeto por el medio ambiente.</p>
+
+      <h2 id="quienes">Nuestro equipo</h2>
+      <div class="team-list">
+        • CANGALAYA HUAMAN, Yasmin<br>
+        • MENDOZA HUAYHUAMIZA, Abel Aníbal<br>
+        • MONDALGO LLANCARI, Carolay<br>
+        • RIVERA MEZA, Fiorella Estefany<br>
+        • RIVERA TALAVERANO, Naomy Kerly
+      </div>
+      <div class="roles">
+        <strong>Roles (ficticios):</strong><br>
+        Gerente General: <em>MENDOZA HUAYHUAMIZA, Abel Aníbal</em><br>
+        Brazo derecho / Directora de Operaciones: <em>MONDALGO LLANCARI, Carolay</em><br>
+        Responsable Calidad: <em>CANGALAYA HUAMAN, Yasmin</em><br>
+        Responsable Comercial y Redes: <em>RIVERA MEZA, Fiorella Estefany</em><br>
+        Responsable Logística y Distribución: <em>RIVERA TALAVERANO, Naomy Kerly</em>
+      </div>
+
+      <hr style="margin:14px 0;border:none;border-top:1px solid #eef4ee">
+
+      <h2 id="empaques">Galería de empaques</h2>
+      <p class="small">Selecciona un empaque para ver detalles, QR ficticio y descargar ficha (simulada).</p>
+
+     <div class="gallery" id="gallery">
+  <div class="pack" data-title="PLA - Empaque A" data-desc="Empaque tipo bolsa para sobres y sachets. Material PLA/PBAT. Tamaño: 10x15cm." data-qr="https://ecopharmachain.example/producto/pla-a">
+    <img src="empaque1.jpg" alt="Empaque A">
+    <p>Empaque A</p>
+  </div>
+
+  <div class="pack" data-title="PLA - Empaque B" data-desc="Caja interna para ampollas. Material compostable. Tamaño: 8x12cm." data-qr="https://ecopharmachain.example/producto/pla-b">
+    <img src="empaque2.jpg" alt="Empaque B">
+    <p>Empaque B</p>
+  </div>
+
+  <div class="pack" data-title="Empaque C" data-desc="Empaque flexible para sobres líquidos." data-qr="https://ecopharmachain.example/producto/pla-c">
+    <img src="empaque3.jpg" alt="Empaque C">
+    <p>Empaque C</p>
+  </div>
+
+  <div class="pack" data-title="Empaque D" data-desc="Bolsa sellada para jeringas - compostable." data-qr="https://ecopharmachain.example/producto/pla-d">
+    <img src="empaque4.jpg" alt="Empaque D">
+    <p>Empaque D</p>
+  </div>
+
+  <div class="pack" data-title="Empaque E" data-desc="Etiqueta compostable para envase primario." data-qr="https://ecopharmachain.example/producto/pla-e">
+    <img src="empaque5.jpg" alt="Empaque E">
+    <p>Empaque E</p>
+  </div>
+
+<div class="pack" data-title="Empaque F" data-desc="Nuevo empaque compostable añadido al catálogo. (Descripción modificable)" data-qr="https://ecopharmachain.example/producto/pla-f">
+  <img src="empaque6.jpg" alt="Empaque F">
+  <p>Empaque F</p>
+</div>
+    </div>
+
+    <aside class="card">
+      <h3>Detalle seleccionado</h3>
+      <div id="detail" class="selected-detail">
+        <div style="font-weight:800;color:var(--green)" id="d-title">Selecciona un empaque</div>
+        <div id="d-desc" style="margin-top:8px;color:#3f4b42">Aquí verás la descripción y el QR del empaque seleccionado.</div>
+        <div style="margin-top:10px">
+          <div style="font-weight:700;color:#2f6f3a">QR (ficticio):</div>
+          <div id="d-qr" style="margin-top:8px"><span class="qr">Escanea (ficticio) — al presentar, reemplazar por QR real</span></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <a id="btn-ficha" class="socials" href="#" onclick="alert('Simulación: descargar ficha (ficticia)');return false">📄 Descargar ficha</a>
+          <a id="btn-ver" class="socials" href="#" onclick="alert('Simulación: ver ficha en línea (ficticio)');return false">🔍 Ver ficha</a>
+        </div>
+      </div>
+
+      <hr style="margin:12px 0;border:none;border-top:1px solid #eef4ee">
+      <div>
+        <h3>Acciones</h3>
+        <p class="small">Puedes: <strong>imprimir etiquetas</strong>, <strong>mostrar fichas</strong> o incluir <strong>QR de trazabilidad</strong> en cada lote.</p>
+        <div style="margin-top:8px">
+          <button onclick="alert('Simulación: Generar PDF (ficticio)')" style="background:var(--green);color:white;padding:8px 12px;border:none;border-radius:8px;cursor:pointer">Generar PDF</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <h3>Redes (ficticias)</h3>
+        <div class="socials" style="justify-content:flex-start">
+          <a href="https://facebook.com/EcoPharmaChainFicticio" target="_blank">📘 Facebook</a>
+          <a href="https://instagram.com/EcoPharmaChain_Fic" target="_blank">📸 Instagram</a>
+          <a href="https://tiktok.com/@ecopharmachain_fic" target="_blank">🎵 TikTok</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="card" id="proceso" style="margin-top:18px">
+    <h2>Proceso de Compostaje Industrial (referencia: AIMPLAS)</h2>
+    <p>Para garantizar que estos empaques se degradan correctamente, tomamos como referencia el proceso de compostaje industrial descrito por AIMPLAS. El compostaje industrial es un proceso biológico controlado, donde microorganismos descomponen la materia orgánica y los materiales compostables en presencia de oxígeno, bajo condiciones adecuadas de temperatura, humedad y aireación.</p>
+    <p style="font-weight:700">Este proceso tiene cuatro fases principales:</p>
+    <ul>
+      <li><strong>Fase mesófila</strong>, los microorganismos se adaptan y empiezan a descomponer los compuestos más sencillos, elevando la temperatura.</li>
+      <li><strong>Fase termófila</strong>, la temperatura sube a rangos altos y se degradan moléculas más complejas; además se eliminan patógenos.</li>
+      <li><strong>Fase de enfriamiento</strong>, la temperatura desciende y el material se estabiliza.</li>
+      <li><strong>Fase de maduración</strong>, se transforma en compost estable, apto para su uso en suelos.</li>
+    </ul>
+    <p class="small">Nuestros empaques están diseñados para desintegrarse y biodegradarse dentro de ese proceso, sin dejar microplásticos ni residuos tóxicos.</p>
+  <div style="margin-top:20px; text-align:center;">
+  <img src="proceso_aimplas.jpg" 
+       class="zoom-img"
+       alt="Proceso de Compostaje Industrial - AIMPLAS"
+       style="max-width:100%; border-radius:12px; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.15);">
+  <p style="font-size:14px; color:#4a5a48; margin-top:8px;">
+    Figura: Proceso de compostaje industrial según AIMPLAS.
+  </p>
+</div>
+<!-- NUEVA IMAGEN: CERTIFICACIONES -->
+<div style="margin-top:25px; text-align:center;">
+  <img src="certificaciones.jpg"
+       class="zoom-img"
+       alt="Certificaciones del proceso compostable"
+       style="max-width:100%; border-radius:12px; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,0.15);">
+
+  <p style="font-size:14px; color:#4a5a48; margin-top:8px;">
+    Figura: Certificaciones del proceso de compostaje industrial.
+  </p>
+</div>
+
+</section>
+
+  <section class="card" id="contacto" style="margin-top:18px">
+    <h2>Contacto y notas finales</h2>
+    <p class="small">Presentado por:</p>
+    <p class="team-list">CANGALAYA HUAMAN • MENDOZA HUAYHUAMIZA • MONDALGO LLANCARI • RIVERA MEZA • RIVERA TALAVERANO</p>
+    <p style="margin-top:10px;">Contacto (ficticio): <a href="mailto:equipo@ecopharmachain.example">equipo@ecopharmachain.example</a></p>
+  </section>
+</main>
+
+<footer>
+  Piloto creado para presentación — EcoPharmaChain (ficticio). Contenido adaptado de tu PPT.
+</footer>
+
+<script>
+  // Interactividad de la galería
+  const packs = document.querySelectorAll('.pack');
+  const dTitle = document.getElementById('d-title');
+  const dDesc = document.getElementById('d-desc');
+  const dQr = document.getElementById('d-qr');
+  const btnFicha = document.getElementById('btn-ficha');
+  const btnVer = document.getElementById('btn-ver');
+
+  packs.forEach(p=>{
+    p.addEventListener('click', ()=>{
+      packs.forEach(x=> x.style.borderColor = '#e6eee6');
+      p.style.borderColor = 'var(--green)';
+      const title = p.getAttribute('data-title');
+      const desc = p.getAttribute('data-desc');
+      const qr = p.getAttribute('data-qr');
+      dTitle.textContent = title;
+      dDesc.textContent = desc;
+      dQr.innerHTML = `<a href="${qr}" target="_blank" style="text-decoration:none;color:var(--green)">${qr}</a>`;
+      btnFicha.href = qr;
+      btnVer.href = qr;
+    });
+  });
+
+  // Select first by default
+  if(packs[0]) packs[0].click();
+</script>
+<div id="imgModal" style="
+  display:none;
+  position:fixed;
+  left:0; top:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.8);
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+">
+  <img id="modalImg" style="
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+    box-shadow:0 0 25px rgba(255,255,255,0.25);
+  ">
+</div>
+
+<script>
+// Abrir imagen grande
+document.querySelectorAll('.pack img').forEach(img => {
+  img.addEventListener('click', e => {
+    document.getElementById('modalImg').src = e.target.src;
+    document.getElementById('imgModal').style.display = 'flex';
+  });
+});
+// Abrir imagen grande: IMAGEN DE AIMPLAS
+document.querySelectorAll('.zoom-img').forEach(img => {
+  img.addEventListener('click', e => {
+    document.getElementById('modalImg').src = e.target.src;
+    document.getElementById('imgModal').style.display = 'flex';
+  });
+});
+
+// Cerrar imagen al hacer clic fuera
+document.getElementById('imgModal').addEventListener('click', () => {
+  document.getElementById('imgModal').style.display = 'none';
+});
+</script>
+
+</body>
+</html>
